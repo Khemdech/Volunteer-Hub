@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* =========================================================
+   1) เปิดใช้ DaisyUI และบอกว่าใช้ธีมไหน
+   ========================================================= */
+@plugin "daisyui" { themes: volunteerhub --default, volunteerhub-dark --prefersdark; }
+
+/* =========================================================
+   2) ธีมสว่าง "volunteerhub"
+   ========================================================= */
+@plugin "daisyui/theme" {
+  name: "volunteerhub";
+  default: true;          /* ใช้ธีมนี้ตอนยังไม่ได้ตั้ง data-theme */
+  color-scheme: light;    /* บอกเบราว์เซอร์ให้ scrollbar/ช่องกรอกเป็นโหมดสว่าง */
+
+  /* --- ค่าตามสเปก DESIGN.md --- */
+  --color-base-100: #FFFFFF;  --color-base-200: #F7F6F2;  --color-base-300: #E4E2DA;
+  --color-base-content: #1D2522;
+  --color-primary: #0F6E5C;   --color-primary-content: #FFFFFF;
+  --color-secondary: #C2410C; --color-secondary-content: #FFFFFF;
+  --color-neutral: #1D2522;   --color-neutral-content: #FFFFFF;
+  --color-success: #0F6E5C;   --color-error: #B42318;  --color-error-content: #FFFFFF;
+  --radius-field: 0.625rem;   --radius-box: 1rem;
+
+  /* --- ค่าที่สเปกไม่ได้ระบุ แต่ DaisyUI ต้องใช้ --- */
+  --color-success-content: #FFFFFF;
+  --color-accent: #0F6E5C;    --color-accent-content: #FFFFFF;
+  --color-info: #1D5FB4;      --color-info-content: #FFFFFF;
+  --color-warning: #B54708;   --color-warning-content: #FFFFFF;
+  --radius-selector: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.275rem;     /* ปุ่ม/ช่องกรอกสูง 44px ตามกติกา */
+  --border: 1px;
+  --depth: 0;                 /* ไม่มีเงา ให้ดูแบนตาม mockup */
+  --noise: 0;
+
+  /* --- สีเสริมของโปรเจกต์ (นำไปใช้ผ่าน @theme ด้านล่าง) --- */
+  --vh-muted: #5C6661;        /* ตัวอักษรรอง */
+  --vh-primary-soft: #E3F1EC; /* สีอ่อนของ primary: เมนูที่เลือก */
+  --vh-error-soft: #FEF3F2;   /* พื้นกล่อง error */
+}
+
+/* =========================================================
+   3) ธีมมืด "volunteerhub-dark" แบบ dim (ไม่ดำสนิท อ่านสบายตา)
+      ทุกคู่สีผ่าน contrast 4.5:1
+   ========================================================= */
+@plugin "daisyui/theme" {
+  name: "volunteerhub-dark";
+  prefersdark: true;
+  color-scheme: dark;
+
+  --color-base-100: #2C3633;  --color-base-200: #232B29;  --color-base-300: #43504C;
+  --color-base-content: #EEF2F0;
+  --color-primary: #5CCFB2;   --color-primary-content: #0B2A23;
+  --color-secondary: #F59A62; --color-secondary-content: #2A1204;
+  --color-neutral: #D5DCD8;   --color-neutral-content: #1A211F;
+  --color-success: #5CCFB2;   --color-success-content: #0B2A23;
+  --color-error: #FF8A80;     --color-error-content: #2B0905;
+  --color-accent: #5CCFB2;    --color-accent-content: #0B2A23;
+  --color-info: #6AA9F5;      --color-info-content: #0B1B33;
+  --color-warning: #F5B544;   --color-warning-content: #2E1D02;
+  --radius-field: 0.625rem;   --radius-box: 1rem;   --radius-selector: 1rem;
+  --size-selector: 0.25rem;   --size-field: 0.275rem;
+  --border: 1px;  --depth: 0;  --noise: 0;
+
+  --vh-muted: #B4BEB9;
+  --vh-primary-soft: #24493F;
+  --vh-error-soft: #4D2622;
+}
+
+/* =========================================================
+   4) ลงทะเบียนสีเสริมและฟอนต์ให้ Tailwind สร้าง class ได้
+   ========================================================= */
+@theme inline {
+  --color-muted: var(--vh-muted);                 /* → text-muted */
+  --color-primary-soft: var(--vh-primary-soft);   /* → bg-primary-soft */
+  --color-error-soft: var(--vh-error-soft);       /* → bg-error-soft */
+}
+
+@theme {
+  --font-sans: "IBM Plex Sans Thai", ui-sans-serif, system-ui, sans-serif;  /* ฟอนต์เนื้อหา (ค่าเริ่มต้น) */
+  --font-heading: "Prompt", "IBM Plex Sans Thai", sans-serif;              /* → font-heading */
+}
+
+/* =========================================================
+   5) สไตล์พื้นฐานของทั้งเว็บ
+   ========================================================= */
+@layer base {
+    /* พื้นหลังทั้งหน้า = base-200
+     DaisyUI ใช้ --root-bg เป็นสีของ <html> (ค่าเริ่มต้นคือ base-100 สีขาว) จึงเปลี่ยนที่ตัวแปรนี้ */
+  :root, [data-theme] {
+    --root-bg: var(--color-base-200);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+}
+
+/* ช่องกรอกใช้ 16px เสมอ ถ้าเล็กกว่านี้ iOS จะซูมหน้าเว็บตอนแตะช่อง */
+.input, .select, .textarea {
+  font-size: 1rem;
+}

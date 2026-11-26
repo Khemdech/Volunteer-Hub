@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>หน้ารายละเอียดกิจกรรม</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&amp;family=Prompt:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F6E5C}a:hover{color:#0B5A4B}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</helmet>
+<div style="font-family: 'IBM Plex Sans Thai', sans-serif; background: #F7F6F2; color: #1D2522; min-height: 100vh">
+<dc-import name="Navbar" active="activities" saved-count="{{savedCount}}" hint-size="100%,72px"></dc-import>
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="breadcrumb" style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #5C6661">
+<a href="Main.dc.html" style="text-decoration: none">กิจกรรมทั้งหมด</a><span aria-hidden="true">/</span><span>เก็บขยะชายหาดบางแสน</span>
+</nav>
+
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<article style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="height: 320px; border-radius: 18px; background: #DDEFE3; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; color: #2F6B45; font-size: 14px">
+<svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2F6B45" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+<span>รูปจาก imageUrl (object-fit: cover)</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 4px 12px; border-radius: 999px; background: #E3F1EC; color: #0B5A4B; font-size: 14px; font-weight: 600">เปิดรับสมัคร</span>
+<span style="padding: 4px 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E4E2DA; font-size: 14px">สิ่งแวดล้อม</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-start">
+<h1 style="flex: 1 1 360px; margin: 0; font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 34px; line-height: 1.3">เก็บขยะชายหาดบางแสน</h1>
+<sc-if value="{{saved}}" hint-placeholder-val="{{ false }}"><button onClick="{{toggleSave}}" aria-pressed="true" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #C2410C; background: #FFF4EC; color: #9A3412; font: inherit; font-weight: 600; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="#C2410C" stroke="#C2410C" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>บันทึกแล้ว</button></sc-if>
+<sc-if value="{{unsaved}}" hint-placeholder-val="{{ true }}"><button onClick="{{toggleSave}}" aria-pressed="false" style="display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #CFCCC2; background: #FFFFFF; color: #1D2522; font: inherit; font-weight: 600; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3E4743" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"></path></svg>บันทึกกิจกรรม</button></sc-if>
+</div>
+
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 14px; padding: 14px 16px"><dt style="font-size: 13px; color: #5C6661">วันและเวลา</dt><dd style="margin: 4px 0 0; font-weight: 500">ส. 6 ธ.ค. 2569 · 07:00–12:00 น.</dd></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 14px; padding: 14px 16px"><dt style="font-size: 13px; color: #5C6661">สถานที่</dt><dd style="margin: 4px 0 0; font-weight: 500">หาดบางแสน อ.เมือง จ.ชลบุรี</dd></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 14px; padding: 14px 16px"><dt style="font-size: 13px; color: #5C6661">รับสมัคร</dt><dd style="margin: 4px 0 0; font-weight: 500">50 คน · เหลือ 16 ที่</dd></div>
+</dl>
+
+<section style="background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 20px">รายละเอียดกิจกรรม</h2>
+<p style="margin: 0; line-height: 1.75; color: #3E4743">ร่วมเก็บขยะและคัดแยกขยะตามแนวชายหาด เพื่อลดขยะพลาสติกที่ไหลลงทะเล ทางผู้จัดเตรียมถุงมือ ถุงขยะ และน้ำดื่มไว้ให้ ผู้เข้าร่วมควรสวมรองเท้าที่ลุยน้ำได้ และนำหมวกหรือครีมกันแดดมาเอง</p>
+</section>
+
+<section style="background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 16px; padding: 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<span style="width: 48px; height: 48px; border-radius: 12px; background: #E3F1EC; color: #0B5A4B; display: flex; align-items: center; justify-content: center; font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 18px">ทส</span>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 13px; color: #5C6661">จัดโดย</span>
+<strong style="font-size: 17px">มูลนิธิทะเลสะอาด</strong>
+<span style="font-size: 14px; color: #3E4743">contact@example.org · 02-000-0000</span>
+</div>
+</section>
+</article>
+
+<aside style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 18px; padding: 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 22px">สมัครเข้าร่วม</h2>
+<div style="display: flex; justify-content: space-between; font-size: 14px; color: #5C6661"><span>สมัครแล้ว</span><span><strong style="color: #1D2522">34</strong> / 50 คน</span></div>
+<div style="height: 8px; border-radius: 4px; background: #E9E8E3; overflow: hidden"><div style="height: 8px; width: 68%; background: #0F6E5C"></div></div>
+</div>
+
+<sc-if value="{{isSuccess}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; background: #E3F1EC; color: #0B4A3E; font-size: 15px; line-height: 1.5">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F6E5C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M8 12.5l2.5 2.5L16 9.5"></path></svg>
+<span><strong>สมัครสำเร็จ</strong> ผู้จัดจะติดต่อกลับทางอีเมลที่ให้ไว้</span>
+</div>
+</sc-if>
+<sc-if value="{{isDuplicate}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="display: flex; gap: 12px; padding: 14px 16px; border-radius: 12px; background: #FEF3F2; border: 1px solid #F4C7C2; color: #8F1F14; font-size: 15px; line-height: 1.5">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="2" stroke-linecap="round" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7.5v5.5M12 16.5v.5"></path></svg>
+<span><strong>อีเมลนี้สมัครกิจกรรมนี้ไปแล้ว</strong> (409) ใช้อีเมลอื่น หรือตรวจสอบอีเมลยืนยันเดิม</span>
+</div>
+</sc-if>
+
+<form style="display: flex; flex-direction: column; gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">ชื่อ–นามสกุล <span style="color: #5C6661; font-weight: 400">จำเป็น</span>
+<input type="text" value="{{nameVal}}" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid {{nameBorder}}; font: inherit; font-size: 16px; font-weight: 400; color: #1D2522">
+<sc-if value="{{isInvalid}}" hint-placeholder-val="{{ false }}"><span style="color: #B42318; font-size: 13px; font-weight: 400">กรุณากรอกชื่ออย่างน้อย 2 ตัวอักษร</span></sc-if>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">อีเมล <span style="color: #5C6661; font-weight: 400">จำเป็น</span>
+<input type="email" value="{{emailVal}}" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid {{emailBorder}}; font: inherit; font-size: 16px; font-weight: 400; color: #1D2522">
+<sc-if value="{{isInvalid}}" hint-placeholder-val="{{ false }}"><span style="color: #B42318; font-size: 13px; font-weight: 400">รูปแบบอีเมลไม่ถูกต้อง</span></sc-if>
+</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500">เบอร์โทรศัพท์
+<input type="tel" value="{{phoneVal}}" style="height: 48px; padding: 0 14px; border-radius: 10px; border: 1px solid #CFCCC2; font: inherit; font-size: 16px; font-weight: 400; color: #1D2522">
+</label>
+<sc-if value="{{isPending}}" hint-placeholder-val="{{ false }}">
+<button type="button" disabled style="min-height: 48px; border-radius: 10px; border: 0; background: #5E9C8F; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px"><span style="width: 16px; height: 16px; border-radius: 50%; border: 2px solid #FFFFFF; border-right-color: transparent; animation: spin .8s linear infinite"></span>กำลังส่งข้อมูล…</button>
+</sc-if>
+<sc-if value="{{notPending}}" hint-placeholder-val="{{ true }}">
+<button type="button" style="min-height: 48px; border-radius: 10px; border: 0; background: #0F6E5C; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 600; cursor: pointer">ยืนยันการสมัคร</button>
+</sc-if>
+<p style="margin: 0; font-size: 13px; color: #5C6661; line-height: 1.5">ข้อมูลใช้เพื่อให้ผู้จัดติดต่อเรื่องกิจกรรมนี้เท่านั้น</p>
+</form>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"form":{"editor":"enum","options":["ว่าง","กรอกไม่ครบ","กำลังส่ง","สำเร็จ","สมัครซ้ำ (409)"],"default":"ว่าง"},"$preview":{"width":1280,"height":1350}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { saved: false }; }
+  renderVals() {
+    const f = this.props.form ?? 'ว่าง';
+    const invalid = f === 'กรอกไม่ครบ';
+    const filled = f === 'กำลังส่ง' || f === 'สำเร็จ' || f === 'สมัครซ้ำ (409)';
+    return {
+      saved: this.state.saved, unsaved: !this.state.saved,
+      toggleSave: () => this.setState({ saved: !this.state.saved }),
+      savedCount: this.state.saved ? 4 : 3,
+      isInvalid: invalid, isPending: f === 'กำลังส่ง', notPending: f !== 'กำลังส่ง',
+      isSuccess: f === 'สำเร็จ', isDuplicate: f === 'สมัครซ้ำ (409)',
+      nameVal: filled ? 'สมชาย ใจดี' : (invalid ? 'ส' : ''),
+      emailVal: filled ? 'somchai@example.com' : (invalid ? 'somchai@' : ''),
+      phoneVal: filled ? '081-234-5678' : '',
+      nameBorder: invalid ? '#B42318' : '#CFCCC2',
+      emailBorder: invalid || f === 'สมัครซ้ำ (409)' ? '#B42318' : '#CFCCC2'
+    };
+  }
+}
+</script>
+</body>
+</html>

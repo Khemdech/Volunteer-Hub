@@ -1,0 +1,42 @@
+# =========================================================
+# .gitignore ของทั้งโปรเจกต์ (ครอบคลุมทั้ง client/ และ server/)
+# =========================================================
+
+# แพ็กเกจที่ติดตั้งจาก npm → เพื่อนรัน `npm install` เองได้
+node_modules/
+
+# ไฟล์ที่ได้จากการ build → สร้างใหม่ได้ด้วย `npm run build`
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# ตัวแปรลับ เช่น DATABASE_URL ของ server → ห้ามขึ้น GitHub เด็ดขาด
+# (ยกเว้น .env.example ที่ใส่แค่ชื่อตัวแปร ไม่มีค่าจริง)
+.env
+.env.*
+!.env.example
+*.local
+
+# log
+logs/
+*.log
+npm-debug.log*
+
+# ไฟล์ของระบบปฏิบัติการ
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ไฟล์ตั้งค่าส่วนตัวของ editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# เอกสารของทีม: เก็บแยกไว้นอก repo ยกเว้น DESIGN.md + mockups (สเปก UX/UI ที่ทุกคนต้องใช้)
+# Git ดึงไฟล์กลับมาจากโฟลเดอร์ที่ถูกตัดทั้งโฟลเดอร์ไม่ได้ จึงต้องตัดทีละชั้นแล้วยกเว้นเฉพาะทางที่ต้องการ
+Docs_finalProject_CS319/*
+!Docs_finalProject_CS319/Design/
+Docs_finalProject_CS319/Design/*
+!Docs_finalProject_CS319/Design/DESIGN.md
+!Docs_finalProject_CS319/Design/mockups/

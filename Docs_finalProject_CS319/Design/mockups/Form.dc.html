@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>ฟอร์มกิจกรรม</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&amp;family=Prompt:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0F6E5C}a:hover{color:#0B5A4B}
+.f{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.i{height:48px;padding:0 14px;border-radius:10px;border:1px solid #CFCCC2;font:inherit;font-size:16px;font-weight:400;color:#1D2522;background:#FFFFFF;box-sizing:border-box;width:100%}
+.e{color:#B42318;font-size:13px;font-weight:400}
+</style>
+</helmet>
+<div style="font-family: 'IBM Plex Sans Thai', sans-serif; background: #F7F6F2; color: #1D2522; min-height: 100vh">
+<dc-import name="Navbar" active="admin" saved-count="3" hint-size="100%,72px"></dc-import>
+
+<main style="max-width: 880px; margin: 0 auto; padding: 24px 24px 64px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="breadcrumb" style="display: flex; gap: 8px; font-size: 14px; color: #5C6661"><a href="Admin.dc.html" style="text-decoration: none">จัดการกิจกรรม</a><span aria-hidden="true">/</span><span>{{crumb}}</span></nav>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 32px">{{heading}}</h1>
+<p style="margin: 0; color: #5C6661; font-size: 15px">ช่องที่มีคำว่า “จำเป็น” ต้องกรอก ระบบตรวจข้อมูลทั้งหน้าเว็บและฝั่ง API</p>
+</div>
+
+<sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="padding: 14px 16px; border-radius: 12px; background: #FEF3F2; border: 1px solid #F4C7C2; color: #8F1F14; font-size: 15px"><strong>บันทึกไม่ได้</strong> มี 3 ช่องที่ต้องแก้ไขด้านล่าง</div>
+</sc-if>
+
+<form style="background: #FFFFFF; border: 1px solid #E4E2DA; border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 24px">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+<legend style="font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 12px">ข้อมูลกิจกรรม</legend>
+<label class="f"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px">ชื่อกิจกรรม <span style="color: #5C6661; font-weight: 400">จำเป็น · 5–120 ตัวอักษร</span></span>
+<input class="i" type="text" value="{{titleVal}}" style="border-color: {{errBorder}}">
+<sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}"><span class="e">กรุณากรอกชื่อกิจกรรมอย่างน้อย 5 ตัวอักษร</span></sc-if>
+</label>
+<label class="f"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px">รายละเอียด <span style="color: #5C6661; font-weight: 400">จำเป็น</span></span>
+<textarea rows="5" style="padding: 12px 14px; border-radius: 10px; border: 1px solid #CFCCC2; font: inherit; font-size: 16px; font-weight: 400; line-height: 1.6; resize: vertical; color: #1D2522">{{descVal}}</textarea>
+</label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: start">
+<label class="f"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px">หมวดหมู่ <span style="color: #5C6661; font-weight: 400">จำเป็น</span></span>
+<select class="i"><option>สิ่งแวดล้อม</option><option>การศึกษา</option><option>ผู้สูงอายุ</option><option>สัตว์</option><option>สุขภาพ</option><option>ภัยพิบัติ</option></select>
+</label>
+<label class="f"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px">องค์กรผู้จัด <span style="color: #5C6661; font-weight: 400">จำเป็น</span></span>
+<select class="i"><option>มูลนิธิทะเลสะอาด</option><option>ชมรมพี่ช่วยน้อง</option><option>เครือข่ายบ้านอุ่นใจ</option></select>
+</label>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+<legend style="font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 12px">วัน เวลา และสถานที่</legend>
+<label class="f"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px">สถานที่ <span style="color: #5C6661; font-weight: 400">จำเป็น</span></span>
+<input class="i" type="text" value="{{placeVal}}" style="border-color: {{errBorder}}">
+<sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}"><span class="e">กรุณากรอกสถานที่</span></sc-if>
+</label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: start">
+<label class="f"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px">เริ่ม <span style="color: #5C6661; font-weight: 400">จำเป็น</span></span><input class="i" type="datetime-local" value="2026-12-06T07:00"></label>
+<label class="f"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px">สิ้นสุด <span style="color: #5C6661; font-weight: 400">จำเป็น</span></span><input class="i" type="datetime-local" value="{{endVal}}" style="border-color: {{errBorder}}">
+<sc-if value="{{showErr}}" hint-placeholder-val="{{ false }}"><span class="e">เวลาสิ้นสุดต้องอยู่หลังเวลาเริ่ม</span></sc-if>
+</label>
+</div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px">
+<legend style="font-family: 'Prompt', sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 12px">การรับสมัครและรูปภาพ</legend>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: start">
+<label class="f"><span style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px">จำนวนที่รับ (คน) <span style="color: #5C6661; font-weight: 400">จำเป็น · 1 ขึ้นไป</span></span><input class="i" type="number" min="1" value="50"></label>
+<label class="f">สถานะ<select class="i"><option>เปิดรับสมัคร (OPEN)</option><option>ปิดรับสมัคร (CLOSED)</option><option>ยกเลิก (CANCELLED)</option></select></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<label class="f">ลิงก์รูปภาพ (imageUrl)<input class="i" type="url" placeholder="https://…" value="{{imgVal}}"></label>
+<div style="width: 100%; max-width: 480px; aspect-ratio: 16 / 9; border-radius: 12px; background: #DDEFE3; border: 1px solid #E4E2DA; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: #2F6B45">
+<svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#2F6B45" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="10" r="1.6"></circle><path d="M21 16l-5-5-8 8"></path></svg>
+ตัวอย่างรูปบนการ์ด (16:9)
+</div>
+<span style="font-size: 13px; color: #5C6661">ลิงก์ใช้ไม่ได้: แสดงกล่องสีประจำหมวดแทน (onError)</span>
+</div>
+</fieldset>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; padding-top: 8px; border-top: 1px solid #EFEDE6">
+<a href="Admin.dc.html" style="min-height: 48px; padding: 0 20px; border-radius: 10px; border: 1px solid #CFCCC2; color: #1D2522; text-decoration: none; display: flex; align-items: center; margin-top: 16px">ยกเลิก</a>
+<a href="Admin.dc.html" style="min-height: 48px; padding: 0 24px; border-radius: 10px; background: #0F6E5C; color: #FFFFFF; font-weight: 600; text-decoration: none; display: flex; align-items: center; margin-top: 16px">{{submit}}</a>
+</div>
+</form>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["เพิ่ม","แก้ไข"],"default":"เพิ่ม"},"showErrors":{"editor":"boolean","default":false},"$preview":{"width":1280,"height":1700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const edit = (this.props.mode ?? 'เพิ่ม') === 'แก้ไข';
+    const err = this.props.showErrors ?? false;
+    return {
+      heading: edit ? 'แก้ไขกิจกรรม' : 'เพิ่มกิจกรรมใหม่',
+      crumb: edit ? 'แก้ไข' : 'เพิ่มกิจกรรม',
+      submit: edit ? 'บันทึกการแก้ไข' : 'เพิ่มกิจกรรม',
+      showErr: err, errBorder: err ? '#B42318' : '#CFCCC2',
+      titleVal: err ? 'เก็บ' : (edit ? 'เก็บขยะชายหาดบางแสน' : ''),
+      descVal: edit && !err ? 'ร่วมเก็บขยะและคัดแยกขยะตามแนวชายหาด เพื่อลดขยะพลาสติกที่ไหลลงทะเล' : '',
+      placeVal: err ? '' : (edit ? 'หาดบางแสน อ.เมือง จ.ชลบุรี' : ''),
+      endVal: err ? '2026-12-06T06:00' : '2026-12-06T12:00',
+      imgVal: edit ? 'https://picsum.photos/seed/beach/800/450' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>
