@@ -3,21 +3,39 @@
 เว็บรวมกิจกรรมจิตอาสาจากองค์กรในชุมชน ค้นหาตามหมวด บันทึกเก็บไว้ และสมัครเข้าร่วมได้ ส่วนแอดมินเพิ่ม แก้ไข และลบกิจกรรมได้
 Final Project รายวิชา CS319 · ส่งงาน 3 ธ.ค. 2026
 
-> **สถานะ:** `client/` มีหน้า `/activities` และ `/activities/:id` แล้ว (ใช้ mock data) · `server/` ยังไม่เริ่ม
-> **มารับงานต่อ?** ข้ามไปที่ [งานของแต่ละคน](#งานของแต่ละคน) แล้วอ่านส่วนของตัวเอง
+> `d-frontend` รองรับการค้นหา บันทึก สมัคร และจัดการกิจกรรม เชื่อมต่อ Express จาก `b-api` ได้ด้วย `VITE_API_BASE_URL`
+> ดู [วิธีเริ่มต้นใช้งาน](#เริ่มต้นใช้งาน) และ [งานของแต่ละคน](#งานของแต่ละคน)
 
 ---
 
 ## เริ่มต้นใช้งาน
 
-ต้องมี **Node.js 20.19+ หรือ 22.12+** และ Git
+ต้องมี Git และ **Node.js 20.19 ขึ้นไปในสาย 20 หรือ 22.12 ขึ้นไป** ตามที่ Vite รองรับ
+
+### รัน frontend ด้วยข้อมูลตัวอย่าง
+
+จากโฟลเดอร์หลักของ repo ให้รันใน PowerShell
 
 ```powershell
-git clone <URL ของ repo>
-cd final_project/client
-npm install
-npm run dev          # เปิด http://localhost:5173
+cd client
+npm.cmd ci
+npm.cmd run dev
 ```
+
+เปิด [http://localhost:5173](http://localhost:5173) เมื่อ `VITE_API_BASE_URL` ว่าง เว็บจะใช้ข้อมูลตัวอย่าง การเพิ่ม แก้ไข ลบ และสมัครในโหมดนี้จะกลับเป็นข้อมูลตัวอย่างเดิมเมื่อรีเฟรช
+
+### เชื่อมต่อ Express และ PostgreSQL
+
+1. รัน Express จาก `b-api` หรือ branch ที่รวม backend แล้ว และกำหนดค่าฐานข้อมูลตาม [คู่มือ backend ของทีม](https://github.com/Khemdech/Volunteer-Hub/blob/b-api/server/README.md)
+2. สร้าง `client/.env.local` จาก [client/.env.example](client/.env.example) แล้วกำหนด URL ของ API
+
+   ```dotenv
+   VITE_API_BASE_URL=http://localhost:3000/api
+   ```
+
+3. หยุด Vite แล้วรัน `npm.cmd run dev` ใหม่ เปิดเว็บผ่าน `http://localhost:5173` ตามค่า CORS ของ Express จากนั้นเช็กว่าหน้ารายการดึงข้อมูลได้จาก `http://localhost:3000/api/activities`
+
+### ตรวจโค้ด
 
 | คำสั่ง (ในโฟลเดอร์ `client/`) | ใช้ทำอะไร |
 |---|---|
@@ -33,17 +51,17 @@ npm run dev          # เปิด http://localhost:5173
 
 ```
 client/src/
-├── api/          ← fetchActivities(), fetchActivity(id), ApiError   (จุดเดียวที่ต้องแก้ตอนต่อ API)
+├── api/          ← เชื่อมต่อ Express และจัดการข้อมูลตัวอย่าง
 ├── hooks/        ← useActivities(), useActivity(id), ACTIVITIES_QUERY_KEY
 ├── stores/       ← Zustand: useThemeStore, useSavedStore, useFilterStore
-├── types/        ← ⚠ DRAFT: รอเทียบกับไฟล์ types ของ B
+├── types/        ← รูปแบบข้อมูลกิจกรรมที่หน้าเว็บใช้
 ├── components/   ← คอมโพเนนต์ร่วม
-├── pages/        ← ActivitiesPage, ActivityDetailPage, NotFoundPage
+├── pages/        ← หน้ากิจกรรม รายละเอียด รายการบันทึก และหน้าจัดการ
 ├── constants/    ← หมวด, สถานะ (ชื่อไทย + สี)
 ├── utils/        ← จัดรูปแบบวันที่, กรองกิจกรรม
 ├── mocks/        ← ข้อมูลจำลอง 10 รายการ
 └── router.tsx    ← เพิ่มหน้าใหม่ที่นี่
-server/           ← ยังไม่เริ่ม
+server/           ← Express และ Prisma อยู่ใน branch b-api ระหว่างรอรวมงาน
 Docs_finalProject_CS319/Design/   ← DESIGN.md (สเปก) + mockups/screenshots/*.png (ภาพทุกหน้า)
 ```
 
@@ -83,48 +101,44 @@ Docs_finalProject_CS319/Design/   ← DESIGN.md (สเปก) + mockups/screens
 | GET | `/api/activities` | `200` รายการ (มี `organization` ซ้อนมา + จำนวนผู้สมัคร) |
 | GET | `/api/activities/:id` | `200` / **`404`** |
 | POST · PUT · DELETE | `/api/activities[/:id]` | `201` · `200` · `204` / `400` / `404` |
-| POST | `/api/activities/:id/registrations` | `201` / `400` / **`409`** อีเมลซ้ำ |
+| POST | `/api/registrations` | `201` / `400` / `404` / **`409`** อีเมลซ้ำหรือเต็ม |
 
 ### C – Ton (Frontend ดึงข้อมูล + UX/UI)
 **เสร็จแล้ว:** ธีม (สว่าง/มืด), คอมโพเนนต์ร่วม, `/activities` (ค้นหา, กรอง, loading/error/empty), `/activities/:id` (skeleton, error, 404, โครงหน้า 2 คอลัมน์)
 
 **ทำต่อ**
 - [ ] ปรับ `client/src/types/` ให้ตรงกับไฟล์ของ B
-- [ ] ต่อ API จริง: แก้แค่ `client/src/api/activities.ts` (เปลี่ยน mock เป็น `fetch` และ `throw new ApiError(response.status, ...)` เมื่อ `!response.ok`)
-- [ ] ช่วย D ใส่ skeleton/error ในหน้า `/saved`, `/admin`
+- [ ] ทดสอบการเชื่อมต่อ API ในสภาพแวดล้อมของทีมหลังรวม branch
+- [x] หน้า `/saved` และ `/admin` มีสถานะโหลด โหลดล้มเหลว และรายการว่าง
 - [ ] โฟลเดอร์ `screenshots/` + อัด Live Demo + รวมคลิป
 
 ### D – Tle (Frontend จัดการ)
-**ได้อะไรไปแล้ว:** Zustand stores 3 ตัวใน `client/src/stores/` (C เขียนไว้ก่อน เพราะ Navbar และการ์ดต้องใช้) **รับไปดูแลต่อได้เลย** ถ้ามีชุดของตัวเองใน branch อื่น ให้คุยกับ C ก่อน merge จะได้ไม่ซ้ำ
 
-**ทำต่อตามลำดับ**
-1. [ ] **ปุ่มบันทึก + การ์ดสมัคร ในหน้ารายละเอียด:** เปิด `pages/ActivityDetailPage.tsx` แล้วค้น `TODO(ส่วน D)`
-   ```tsx
-   <ActivityDetailView
-     activity={data}
-     actions={<SaveButton activityId={data.id} />}      // ข้างชื่อกิจกรรม
-     aside={<RegistrationCard activity={data} />}       // คอลัมน์ขวา (แทน SlotPlaceholder)
-   />
-   ```
-   - ปุ่มบันทึก: `useSavedStore` → `savedIds.includes(id)` + `toggleSaved(id)` (ดูตัวอย่างใน `ActivityCard.tsx`)
-   - ฟอร์มสมัคร: `useMutation` → สำเร็จแล้วเรียก `invalidateQueries({ queryKey: ACTIVITIES_QUERY_KEY })` · เช็ค 409 ด้วย `error instanceof ApiError && error.status === 409`
-2. [ ] **หน้า `/saved`:** อ่าน `savedIds` แล้วใช้ `useQueries` ดึงทีละ id (`queryKey: ['activities', id]`, `queryFn: () => fetchActivity(id)`) · ได้ 404 → การ์ด "ถูกลบแล้ว" + `removeSaved(id)` (เช็คด้วย `isNotFoundError`) · ว่าง → `EmptyState`
-3. [ ] **หน้า `/admin` + ฟอร์ม (`/admin/new`, `/admin/:id/edit`):** ใช้ `useActivities()`, `filterActivities()`, `StatusBadge` ได้เลย · สร้าง `ConfirmDialog`, `FormField`, Toast ตามสเปก
-4. [ ] **ทุก mutation** เรียก `invalidateQueries({ queryKey: ACTIVITIES_QUERY_KEY })` ใน `onSuccess` (หน้ารายการและหน้ารายละเอียดจะอัปเดตเอง)
-5. [ ] เพิ่ม route ใน `router.tsx` · ตัดสินใจว่าจะ persist ตัวกรองไหม (แผนบอกให้ persist แต่ตอนนี้ยังไม่ได้ทำ)
+- [x] **Zustand** เก็บ ID กิจกรรมที่บันทึก ตัวกรอง และธีมด้วย `persist` คีย์ในเบราว์เซอร์คือ `vh-saved`, `vh-filters` และ `vh-theme`
+- [x] **หน้ารายละเอียดและ `/saved`** มีปุ่มบันทึกและแสดงรายการจาก ID ที่เก็บไว้ เมื่อกิจกรรมตอบ `404` สามารถเอาออกจากรายการได้
+- [x] **หน้าจัดการและฟอร์ม** `/admin` ค้นหาและกรองได้ ใช้ฟอร์มร่วมกันที่ `/admin/new` กับ `/admin/:id/edit` และยืนยันก่อนลบ
+- [x] **สมัครเข้าร่วม** ส่งชื่อและอีเมลพร้อม `activityId` ไปที่ `POST /api/registrations` ตาม `b-api` ฟิลด์เบอร์โทรในแบบยังรอ API และฐานข้อมูลรองรับ
+- [x] **Mutations** เพิ่ม แก้ ลบ และสมัครเข้าร่วมเรียก `invalidateQueries({ queryKey: ACTIVITIES_QUERY_KEY })` เมื่อสำเร็จ
 
-**ของที่ใช้ได้เลย:** `EmptyState`, `ErrorAlert`, `CardSkeleton`, `StatusBadge`, `ActivityImage`, ไอคอนใน `icons.tsx`, `formatDateTime()`, `CATEGORIES` / `STATUSES` (สำหรับ select ในฟอร์ม)
+#### ผลทดสอบกับ Backend
+
+- ทดสอบด้วย Express จาก `origin/b-api` (`f9a618b`) กับ PostgreSQL 17.12 ชั่วคราวในเครื่อง หลังรัน migration และ seed ของทีม มีข้อมูลเริ่มต้น 45 กิจกรรม
+- เพิ่ม แก้ไข และลบผ่านหน้าเว็บได้ `201`, `200` และ `204` ตามลำดับ ตรวจข้อมูลใน PostgreSQL และกด F5 เพื่อยืนยันว่าผลยังตรงกัน
+- สมัครเข้าร่วมได้ `201` และจำนวนผู้สมัครเพิ่มทันที พอสมัครซ้ำหรือที่นั่งเต็ม API ตอบ `409` โดยหน้าเว็บแสดงข้อความตรงกับแต่ละกรณี
+- TypeScript และ ESLint ฝั่ง client ผ่าน การทดสอบกับ Supabase กลางรอทีมยืนยัน branch และสภาพแวดล้อมสำหรับเดโม
 
 ---
 
 ## จุดที่ types ฝั่ง client ต่างจากแผนฐานข้อมูล
 
-| เรื่อง | client ตอนนี้ | แผนฐานข้อมูล |
+`client/src/api/activities.ts` แปลงข้อมูลจาก `b-api` เป็นรูปแบบที่หน้าเว็บใช้อยู่
+
+| ข้อมูล | ฟิลด์จาก API | ฟิลด์ใน client |
 |---|---|---|
-| หมวด | key อังกฤษคงที่ `'ENVIRONMENT' \| ...` | ตาราง `Category` → ขอให้ส่งมาเป็น `{ id, name }` (ชื่อไทย 6 ชื่อที่ seed ตายตัว) จะแก้ฝั่ง client น้อยที่สุด |
-| วันที่ | `startAt`, `endAt` | `startDate`, `endDate` |
-| องค์กร | `email` | `contactEmail` (+ `description`) |
-| จำนวนผู้สมัคร | `registeredCount` | ไม่มี field → ขอให้ API นับส่งมา (Prisma `_count`) |
+| หมวด | `categoryId` | `category` จากรหัสหมวดที่รองรับ เช่น `ENVIRONMENT` |
+| วันและเวลา | `startDate`, `endDate` | `startAt`, `endAt` |
+| อีเมลองค์กร | `organization.contactEmail` | `organization.email` |
+| จำนวนผู้สมัคร | `_count.registrations` | `registeredCount` |
 
 ---
 
@@ -137,11 +151,17 @@ Docs_finalProject_CS319/Design/   ← DESIGN.md (สเปก) + mockups/screens
 5. ปุ่มสูงอย่างน้อย 44px · ปุ่มที่มีแค่ไอคอนต้องมี `aria-label`
 6. ก่อน push: `tsc` + `npm run lint` ต้องผ่าน
 
-## Tips ทดสอบ
-- ต่อท้าย URL ด้วย `?mockError=1` เพื่อดูสถานะ error (ใช้ได้ตอนใช้ mock data)
-- `/activities/999` และ `/activities/abc` → หน้า "ไม่พบกิจกรรมนี้"
-- มือถือ: F12 → Toggle device toolbar → 390px
-- ค่าที่ persist: F12 → Application → Local Storage → `vh-theme`, `vh-saved`
+## ทดสอบงานส่วน D
+
+1. ตั้งคำค้น หมวดหมู่ และสถานะบน `/activities` แล้วกด F5 ค่าที่เลือกควรอยู่ครบ
+2. เปิดหน้ารายละเอียดแล้วกดบันทึก ไปที่ `/saved` แล้วกด F5 รายการควรยังอยู่ จากนั้นลองเอาออกจากรายการ
+3. ที่ `/admin` ให้เพิ่มกิจกรรมทดสอบ แก้ชื่อ แล้วลบรายการนั้น ตารางควรอัปเดตทันที เมื่อเชื่อมกับ API ให้กด F5 เพื่อเช็กว่าผลยังตรงกับฐานข้อมูล
+4. เปิดกิจกรรมที่เปิดรับและเหลืออย่างน้อย 2 ที่ กรอกชื่อและอีเมลแล้วสมัคร จำนวนผู้สมัครควรเพิ่ม ลองส่งอีเมลเดิมซ้ำเพื่อเช็กข้อความแจ้งเตือน
+
+- ในโหมดตัวอย่าง เปิด `/activities?mockError=1` เพื่อดูสถานะโหลดกิจกรรมล้มเหลวและลองใหม่
+- เปิด `/activities/abc` เพื่อทดสอบหน้าไม่พบกิจกรรม
+- ทดสอบจอมือถือที่ความกว้าง 390px ผ่าน DevTools
+- ดูค่าที่บันทึกไว้ใน **DevTools → Application → Local Storage** ที่คีย์ `vh-saved`, `vh-filters` และ `vh-theme`
 
 ## ก่อนส่งงาน
 - [ ] ลบ `node_modules/`, `dist/` · ไม่ใส่ `.env` จริง (ใส่ `.env.example`)

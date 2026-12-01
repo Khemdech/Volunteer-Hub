@@ -13,6 +13,8 @@ const ORGS = {
   library:     { id: 7, name: 'ห้องสมุดเคลื่อนที่ใจดี',   email: 'books@jaidee.example',       phone: '086-111-2222' },
 } satisfies Record<string, Organization>
 
+export const MOCK_ORGANIZATIONS = Object.values(ORGS)
+
 export const MOCK_ACTIVITIES: Activity[] = [
   {
     id: 1,

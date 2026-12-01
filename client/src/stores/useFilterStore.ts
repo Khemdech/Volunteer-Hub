@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
 import type { ActivityStatus, Category } from '../types/activity'
 
 /** 'ALL' = ไม่กรอง (แสดงทุกหมวด / ทุกสถานะ) */
@@ -24,10 +25,18 @@ const initialFilters: FilterValues = {
   search: '',
 }
 
-export const useFilterStore = create<FilterState>()((set) => ({
-  ...initialFilters,
-  setCategory: (category) => set({ category }),
-  setStatus: (status) => set({ status }),
-  setSearch: (search) => set({ search }),
-  resetFilters: () => set(initialFilters),
-}))
+export const useFilterStore = create<FilterState>()(
+  persist(
+    (set) => ({
+      ...initialFilters,
+      setCategory: (category) => set({ category }),
+      setStatus: (status) => set({ status }),
+      setSearch: (search) => set({ search }),
+      resetFilters: () => set(initialFilters),
+    }),
+    {
+      name: 'vh-filters',
+      partialize: ({ category, status, search }): FilterValues => ({ category, status, search }),
+    },
+  ),
+)
