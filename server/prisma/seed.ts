@@ -1,3 +1,4 @@
+import 'dotenv/config' // โหลด DATABASE_URL จาก server/.env (tsx ไม่โหลดให้เอง)
 import { PrismaClient } from '@prisma/client'
 
 const prisma = new PrismaClient()
