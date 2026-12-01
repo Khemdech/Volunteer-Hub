@@ -1,7 +1,8 @@
 import type { Request, Response, NextFunction } from 'express'
-import { type AnyZodObject, ZodError } from 'zod'
+import { type ZodType, ZodError } from 'zod'
 
-export const validate = (schema: AnyZodObject) => {
+// Zod v4 ไม่มี AnyZodObject แล้ว → ใช้ ZodType (schema ชนิดใดก็ได้) แทน
+export const validate = (schema: ZodType) => {
   return async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       await schema.parseAsync({
