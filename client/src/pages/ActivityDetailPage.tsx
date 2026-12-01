@@ -5,6 +5,8 @@ import { ErrorAlert } from '../components/ErrorAlert'
 import { useActivity } from '../hooks/useActivity'
 import { ActivityDetailView } from '../components/ActivityDetailView'
 import { DetailSkeleton } from '../components/DetailSkeleton'
+import { RegistrationCard } from '../components/RegistrationCard'
+import { SaveButton } from '../components/SaveButton'
 
 /** หน้า /activities/:id: ตรวจ id ก่อน แล้วค่อยดึงข้อมูล */
 export function ActivityDetailPage() {
@@ -48,9 +50,8 @@ function ActivityDetail({ id }: ActivityDetailProps) {
   return (
     <ActivityDetailView
       activity={data}
-      // TODO(ส่วน D): ใส่ปุ่ม "บันทึกกิจกรรม" / "บันทึกแล้ว" ที่ prop actions
-      // TODO(ส่วน D): แทน SlotPlaceholder ด้วยการ์ด "สมัครเข้าร่วม"
-      aside={<SlotPlaceholder label="การ์ดสมัครเข้าร่วม (ส่วน D)" />}
+      actions={<SaveButton activityId={data.id} />}
+      aside={<RegistrationCard activity={data} />}
     />
   )
 }
@@ -67,18 +68,5 @@ function ActivityNotFound() {
         </Link>
       }
     />
-  )
-}
-
-interface SlotPlaceholderProps {
-  label: string
-}
-
-/** กล่องเว้นที่ชั่วคราว: บอกว่าตรงนี้รองานของส่วนอื่น */
-function SlotPlaceholder({ label }: SlotPlaceholderProps) {
-  return (
-    <div className="flex min-h-50 items-center justify-center rounded-box border border-dashed border-base-300 p-6 text-center text-sm text-muted">
-      {label}
-    </div>
   )
 }

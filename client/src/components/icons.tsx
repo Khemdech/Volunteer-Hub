@@ -120,3 +120,19 @@ export function BuildingIcon(props: IconProps) {
     </BaseIcon>
   )
 }
+
+export function PencilIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M4 20l4-.8L20 7.2a2 2 0 0 0-2.8-2.8L5.2 16.4 4 20zM15.5 6.1l2.4 2.4" />
+    </BaseIcon>
+  )
+}
+
+export function TrashIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5" />
+    </BaseIcon>
+  )
+}
