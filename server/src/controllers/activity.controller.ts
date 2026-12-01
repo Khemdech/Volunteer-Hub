@@ -44,7 +44,7 @@ export const getActivityById = async (req: Request, res: Response, next: NextFun
       include: {
         category: true,
         organization: true,
-        registrations: true,
+        // ไม่ include registrations: จะส่งชื่อ+อีเมลผู้สมัครทุกคนออกไปให้ใครก็ได้เห็น (ใช้แค่จำนวนจาก _count)
         _count: { select: { registrations: true } },
       },
     })
