@@ -3,7 +3,7 @@
 เว็บรวมกิจกรรมจิตอาสาจากองค์กรในชุมชน ค้นหาตามหมวด บันทึกเก็บไว้ และสมัครเข้าร่วมได้ ส่วนแอดมินเพิ่ม แก้ไข และลบกิจกรรมได้
 Final Project รายวิชา CS319 · ส่งงาน 3 ธ.ค. 2026
 
-> `d-frontend` รองรับการค้นหา บันทึก สมัคร และจัดการกิจกรรม เชื่อมต่อ Express จาก `b-api` ได้ด้วย `VITE_API_BASE_URL`
+> **สถานะ (1 ธ.ค.):** รวมงานของทั้ง 4 คนเข้า `main` แล้ว (`a-db`, `b-api`, `d-frontend`) · `tsc --noEmit` ผ่านทั้ง client และ server
 > ดู [วิธีเริ่มต้นใช้งาน](#เริ่มต้นใช้งาน) และ [งานของแต่ละคน](#งานของแต่ละคน)
 
 ---
@@ -26,7 +26,13 @@ npm.cmd run dev
 
 ### เชื่อมต่อ Express และ PostgreSQL
 
-1. รัน Express จาก `b-api` หรือ branch ที่รวม backend แล้ว และกำหนดค่าฐานข้อมูลตาม [คู่มือ backend ของทีม](https://github.com/Khemdech/Volunteer-Hub/blob/b-api/server/README.md)
+1. รัน Express ในโฟลเดอร์ `server/` ตาม [server/README.md](server/README.md) ทีมใช้ฐานข้อมูลกลางบน Supabase ให้ขอ `DATABASE_URL` / `DIRECT_URL` จาก Dream ทางแชทส่วนตัว แล้วใส่ใน `server/.env` (ห้าม commit)
+   ```powershell
+   cd server
+   npm install
+   npx prisma generate
+   npm run dev          # VolunteerHub server listening on port 3000.
+   ```
 2. สร้าง `client/.env.local` จาก [client/.env.example](client/.env.example) แล้วกำหนด URL ของ API
 
    ```dotenv
@@ -61,7 +67,9 @@ client/src/
 ├── utils/        ← จัดรูปแบบวันที่, กรองกิจกรรม
 ├── mocks/        ← ข้อมูลจำลอง 10 รายการ
 └── router.tsx    ← เพิ่มหน้าใหม่ที่นี่
-server/           ← Express และ Prisma อยู่ใน branch b-api ระหว่างรอรวมงาน
+server/
+├── prisma/       ← schema.prisma, migrations/, seed.ts (45 กิจกรรม)
+└── src/          ← app.ts, routes/, controllers/, schemas/ (Zod), middlewares/, types/
 Docs_finalProject_CS319/Design/   ← DESIGN.md (สเปก) + mockups/screenshots/*.png (ภาพทุกหน้า)
 ```
 
@@ -85,16 +93,16 @@ Docs_finalProject_CS319/Design/   ← DESIGN.md (สเปก) + mockups/screens
 ## งานของแต่ละคน
 
 ### A – Dream (ฐานข้อมูล)
-**ทำต่อ**
-- [ ] `server/prisma/schema.prisma`: Organization, Category, Activity, Registration (`@@unique([activityId, email])` ไว้กันสมัครซ้ำ)
-- [ ] `prisma/seed.ts`: องค์กร 8, หมวด 6, กิจกรรม **40+**, การสมัคร 20–30 (ดูตัวอย่างข้อมูลได้ที่ `client/src/mocks/activities.ts`)
-- [ ] Express: `cors` (อนุญาต `http://localhost:5173`), `dotenv`, `express.json()`, error handler กลาง
-- [ ] `server/.env.example` (ห้าม commit `.env` จริง `.gitignore` กันไว้แล้ว)
+- [x] `server/prisma/schema.prisma`: Organization, Category, Activity, Registration (`@@unique([activityId, email])`, `onDelete: Cascade`)
+- [x] `prisma/seed.ts`: องค์กร 8, หมวด 6, กิจกรรม 45, การสมัคร 25 (รันซ้ำได้ด้วย `npm run db:seed`)
+- [x] Express: `cors` (`http://localhost:5173`), `dotenv`, `express.json()`, error handler กลาง
+- [x] `server/.env.example`
+- [x] error handler จัดการ `P2003` (foreign key) → `400` / `409` แทน `500` *(เพิ่มตอนรวมงาน)*
 
 ### B – Mix (API)
-**ทำต่อ**
-- [ ] **ส่งไฟล์ types ของ response ให้ C เร็วที่สุด** เพราะ client ใช้ DRAFT อยู่ ([จุดที่ต่างกัน](#จุดที่-types-ฝั่ง-client-ต่างจากแผนฐานข้อมูล))
-- [ ] routes + Zod + status code ตามตารางนี้ (เป็น**ข้อเสนอ**จาก client ถ้าเปลี่ยนให้บอก C)
+- [x] ไฟล์ types ของ response: `server/src/types/api.types.ts`
+- [x] routes + controllers + Zod + status code ตามตารางนี้
+- [x] `validate.ts` ใช้ `ZodType` (Zod v4 ไม่มี `AnyZodObject`) · `GET /activities/:id` ไม่ส่งรายชื่อผู้สมัครออกไป · `PUT` ตรวจวันสิ้นสุดหลังวันเริ่ม *(แก้ตอนรวมงาน)*
 
 | Method | Path | ตอบกลับ |
 |---|---|---|
@@ -107,8 +115,9 @@ Docs_finalProject_CS319/Design/   ← DESIGN.md (สเปก) + mockups/screens
 **เสร็จแล้ว:** ธีม (สว่าง/มืด), คอมโพเนนต์ร่วม, `/activities` (ค้นหา, กรอง, loading/error/empty), `/activities/:id` (skeleton, error, 404, โครงหน้า 2 คอลัมน์)
 
 **ทำต่อ**
-- [ ] ปรับ `client/src/types/` ให้ตรงกับไฟล์ของ B
-- [ ] ทดสอบการเชื่อมต่อ API ในสภาพแวดล้อมของทีมหลังรวม branch
+- [x] แปลงข้อมูลจาก API ให้ตรงกับ types ของ client (`toActivity()` ใน `api/activities.ts` ดูตารางด้านล่าง)
+- [x] รวม branch ของทุกคนเข้า `main`
+- [ ] ทดสอบการเชื่อมต่อ API กับฐานข้อมูลกลาง (Supabase) ตาม checklist Live Demo
 - [x] หน้า `/saved` และ `/admin` มีสถานะโหลด โหลดล้มเหลว และรายการว่าง
 - [ ] โฟลเดอร์ `screenshots/` + อัด Live Demo + รวมคลิป
 
