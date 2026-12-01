@@ -44,7 +44,6 @@ export const getActivityById = async (req: Request, res: Response, next: NextFun
       include: {
         category: true,
         organization: true,
-        registrations: true,
         _count: { select: { registrations: true } },
       },
     })

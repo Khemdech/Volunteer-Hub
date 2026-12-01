@@ -24,18 +24,31 @@ export const updateActivitySchema = z.object({
   params: z.object({
     id: z.string().regex(/^\d+$/, 'ID ต้องเป็นตัวเลข'),
   }),
-  body: z.object({
-    title: z.string().min(3).optional(),
-    description: z.string().min(10).optional(),
-    categoryId: z.string().min(1).optional(),
-    organizationId: z.number().int().positive().optional(),
-    location: z.string().min(2).optional(),
-    startDate: z.string().datetime().optional(),
-    endDate: z.string().datetime().optional(),
-    capacity: z.number().int().positive().optional(),
-    status: z.enum(['OPEN', 'CLOSED', 'CANCELLED']).optional(),
-    imageUrl: z.string().url().nullable().optional(),
-  }),
+  body: z
+    .object({
+      title: z.string().min(3).optional(),
+      description: z.string().min(10).optional(),
+      categoryId: z.string().min(1).optional(),
+      organizationId: z.number().int().positive().optional(),
+      location: z.string().min(2).optional(),
+      startDate: z.string().datetime().optional(),
+      endDate: z.string().datetime().optional(),
+      capacity: z.number().int().positive().optional(),
+      status: z.enum(['OPEN', 'CLOSED', 'CANCELLED']).optional(),
+      imageUrl: z.string().url().nullable().optional(),
+    })
+    .refine(
+      (data) => {
+        if (data.startDate && data.endDate) {
+          return new Date(data.endDate) >= new Date(data.startDate)
+        }
+        return true
+      },
+      {
+        message: 'วันสิ้นสุดต้องไม่มาก่อนวันเริ่มต้น',
+        path: ['endDate'],
+      }
+    ),
 })
 
 export const createOrganizationSchema = z.object({
