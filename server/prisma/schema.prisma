@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum ActivityStatus {
+  OPEN
+  CLOSED
+  CANCELLED
+}
+
+model Organization {
+  id           Int        @id @default(autoincrement())
+  name         String     @unique
+  contactEmail String     @unique
+  phone        String
+  description  String     @default("")
+  activities   Activity[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Category {
+  id         String     @id
+  name       String     @unique
+  activities Activity[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+}
+
+model Activity {
+  id             Int              @id @default(autoincrement())
+  title          String
+  description    String
+  categoryId     String
+  organizationId Int
+  location       String
+  startDate      DateTime
+  endDate        DateTime
+  capacity       Int
+  status         ActivityStatus   @default(OPEN)
+  imageUrl       String?
+  category       Category         @relation(fields: [categoryId], references: [id])
+  organization   Organization     @relation(fields: [organizationId], references: [id])
+  registrations  Registration[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([categoryId])
+  @@index([organizationId])
+  @@index([startDate])
+}
+
+model Registration {
+  id         Int      @id @default(autoincrement())
+  activityId Int
+  name       String
+  email      String
+  activity   Activity @relation(fields: [activityId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([activityId, email])
+}
