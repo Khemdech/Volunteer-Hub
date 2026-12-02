@@ -37,13 +37,17 @@ export const updateActivitySchema = z.object({
       status: z.enum(['OPEN', 'CLOSED', 'CANCELLED']).optional(),
       imageUrl: z.string().url().nullable().optional(),
     })
-    // ตรวจเหมือนตอนสร้าง แต่ทำเฉพาะเมื่อส่งวันที่มาทั้งคู่ (แก้ไขบางช่องได้โดยไม่ต้องส่งวันที่)
     .refine(
-      (data) =>
-        data.startDate === undefined ||
-        data.endDate === undefined ||
-        new Date(data.endDate) >= new Date(data.startDate),
-      { message: 'วันสิ้นสุดต้องไม่มาก่อนวันเริ่มต้น', path: ['endDate'] },
+      (data) => {
+        if (data.startDate && data.endDate) {
+          return new Date(data.endDate) >= new Date(data.startDate)
+        }
+        return true
+      },
+      {
+        message: 'วันสิ้นสุดต้องไม่มาก่อนวันเริ่มต้น',
+        path: ['endDate'],
+      }
     ),
 })
 
