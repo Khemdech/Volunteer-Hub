@@ -33,10 +33,5 @@ desktop.ini
 .idea/
 *.swp
 
-# เอกสารของทีม: เก็บแยกไว้นอก repo ยกเว้น DESIGN.md + mockups (สเปก UX/UI ที่ทุกคนต้องใช้)
-# Git ดึงไฟล์กลับมาจากโฟลเดอร์ที่ถูกตัดทั้งโฟลเดอร์ไม่ได้ จึงต้องตัดทีละชั้นแล้วยกเว้นเฉพาะทางที่ต้องการ
-Docs_finalProject_CS319/*
-!Docs_finalProject_CS319/Design/
-Docs_finalProject_CS319/Design/*
-!Docs_finalProject_CS319/Design/DESIGN.md
-!Docs_finalProject_CS319/Design/mockups/
+# เอกสารของทีม: เก็บไว้ในเครื่อง ไม่เอาขึ้น repo
+Docs_finalProject_CS319/

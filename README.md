@@ -70,10 +70,8 @@ client/src/
 server/
 ├── prisma/       ← schema.prisma, migrations/, seed.ts (40 กิจกรรม)
 └── src/          ← app.ts, routes/, controllers/, schemas/ (Zod), middlewares/, types/
-Docs_finalProject_CS319/Design/   ← DESIGN.md (สเปก) + mockups/screenshots/*.png (ภาพทุกหน้า)
+screenshots/      ← ภาพหน้าจอทุกหน้า (รวมจอมือถือ) + Schema.png
 ```
-
-**ก่อนเขียนหน้าใหม่:** อ่าน [DESIGN.md](Docs_finalProject_CS319/Design/DESIGN.md) แล้วดูภาพใน [mockups/screenshots/](Docs_finalProject_CS319/Design/mockups/screenshots/) (ไฟล์ `.dc.html` เปิดตรงๆ ไม่ได้ และห้ามคัดลอกโค้ดมาใช้)
 
 ---
 
