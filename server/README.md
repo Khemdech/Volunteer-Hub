@@ -9,13 +9,14 @@
 5. Run `npm run dev` to start the API on port `3000`.
 
 The database seed is repeatable and contains 8 organizations, 6 categories,
-45 activities, and 25 registrations.
+40 activities, and 29 registrations. Re-running it clears activities and
+registrations first, so the data (ids 1–40) is identical every time.
 
 ## Handoff Notes (ส่วน A: Database & Express Base)
 
 ### สิ่งที่ดำเนินการเสร็จแล้ว (Branch: `a-db`)
 - **Database Schema (`prisma/schema.prisma`):** สร้างครบ 4 ตาราง (`Organization`, `Category`, `Activity`, `Registration`) พร้อม enum `ActivityStatus`, unique constraint `@@unique([activityId, email])` และ `onDelete: Cascade`
-- **Seed Data (`prisma/seed.ts`):** รันข้อมูลลง Supabase เรียบร้อยแล้ว (8 องค์กร, 6 หมวดหมู่ภาษาไทย, 45 กิจกรรม, 25 การสมัคร) สามารถรันซ้ำได้ด้วย `npx tsx prisma/seed.ts`
+- **Seed Data (`prisma/seed.ts`):** รันข้อมูลลง Supabase เรียบร้อยแล้ว (8 องค์กร, 6 หมวดหมู่ภาษาไทย, 40 กิจกรรมไม่ซ้ำกัน, 29 การสมัคร · อัปเดต 2 ธ.ค.) สามารถรันซ้ำได้ด้วย `npx tsx prisma/seed.ts`
 - **Express Base (`src/`):** ตั้งค่า `app.ts`, `index.ts` (Port 3000), `lib/prisma.ts`, CORS (`http://localhost:5173`) และ `middlewares/errorHandler.ts` (ดัก Prisma `P2002` -> 409, `P2025` -> 404)
 
 ### วิธีเริ่มใช้งานสำหรับทีม (B, C, D)

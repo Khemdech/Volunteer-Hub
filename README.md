@@ -65,10 +65,10 @@ client/src/
 ├── pages/        ← หน้ากิจกรรม รายละเอียด รายการบันทึก และหน้าจัดการ
 ├── constants/    ← หมวด, สถานะ (ชื่อไทย + สี)
 ├── utils/        ← จัดรูปแบบวันที่, กรองกิจกรรม
-├── mocks/        ← ข้อมูลจำลอง 10 รายการ
+├── mocks/        ← ข้อมูลจำลอง 40 รายการ (ชุดเดียวกับ seed)
 └── router.tsx    ← เพิ่มหน้าใหม่ที่นี่
 server/
-├── prisma/       ← schema.prisma, migrations/, seed.ts (45 กิจกรรม)
+├── prisma/       ← schema.prisma, migrations/, seed.ts (40 กิจกรรม)
 └── src/          ← app.ts, routes/, controllers/, schemas/ (Zod), middlewares/, types/
 Docs_finalProject_CS319/Design/   ← DESIGN.md (สเปก) + mockups/screenshots/*.png (ภาพทุกหน้า)
 ```
@@ -94,7 +94,7 @@ Docs_finalProject_CS319/Design/   ← DESIGN.md (สเปก) + mockups/screens
 
 ### A – Dream (ฐานข้อมูล)
 - [x] `server/prisma/schema.prisma`: Organization, Category, Activity, Registration (`@@unique([activityId, email])`, `onDelete: Cascade`)
-- [x] `prisma/seed.ts`: องค์กร 8, หมวด 6, กิจกรรม 45, การสมัคร 25 (รันซ้ำได้ด้วย `npm run db:seed`)
+- [x] `prisma/seed.ts`: องค์กร 8, หมวด 6, กิจกรรม 40 (ไม่ซ้ำกัน), การสมัคร 29 · `npm run db:seed` ล้างกิจกรรมเดิมแล้วใส่ใหม่ ได้ id 1–40 ทุกครั้ง (รันก่อนอัดคลิป)
 - [x] Express: `cors` (`http://localhost:5173`), `dotenv`, `express.json()`, error handler กลาง
 - [x] `server/.env.example`
 - [x] error handler จัดการ `P2003` (foreign key) → `400` / `409` แทน `500` *(เพิ่มตอนรวมงาน)*
